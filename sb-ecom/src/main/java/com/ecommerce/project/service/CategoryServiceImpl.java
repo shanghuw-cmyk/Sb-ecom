@@ -8,29 +8,23 @@ import com.ecommerce.project.repositories.CategoryRepository;
 import com.ecommerce.project.model.Category;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
-
 
     @Autowired
     private CategoryRepository categoryRepository;
 
     @Autowired
     private ModelMapper modelMapper;
+
 
     @Override
     public CategoryResponse getAllCategories(Integer pageNumber, Integer pageSize, String sortBy, String sortOrder) {
@@ -59,12 +53,14 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryDTO createCategory(CategoryDTO categoryDTO) {
         Category category = modelMapper.map(categoryDTO, Category.class);
         Category categoryFromDb = categoryRepository.findByCategoryName(category.getCategoryName());
+
         if (categoryFromDb !=null)
             throw new APIException("Category with the name" + category.getCategoryName() + "already exists!!");
         Category savedCategory = categoryRepository.save(category);
         return modelMapper.map(savedCategory, CategoryDTO.class);
 
     }
+
 
     @Override
     public CategoryDTO deleteCategory(Long categoryId) {
@@ -74,7 +70,6 @@ public class CategoryServiceImpl implements CategoryService {
         categoryRepository.delete(category);
         return modelMapper.map(category, CategoryDTO.class);
     }
-
 
     @Override
     public CategoryDTO updateCategory(CategoryDTO categoryDTO, Long categoryId) {
@@ -86,7 +81,6 @@ public class CategoryServiceImpl implements CategoryService {
         category.setCategoryId(categoryId);
         Category savedCategory = categoryRepository.save(category);
         return modelMapper.map(savedCategory, CategoryDTO.class);
-
     }
 }
 
