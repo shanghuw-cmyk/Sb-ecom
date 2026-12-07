@@ -13,17 +13,27 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
 
-    @Autowired
-    private CategoryRepository categoryRepository;
+    private final CategoryRepository categoryRepository;
+    private final ModelMapper modelMapper;
 
-    @Autowired
-    private ModelMapper modelMapper;
+
+    public CategoryServiceImpl(CategoryRepository categoryRepository, ModelMapper modelMapper){
+        this.categoryRepository = categoryRepository;
+        this.modelMapper = modelMapper;
+    }
+
+
+
+
+
 
 
     @Override
@@ -49,17 +59,17 @@ public class CategoryServiceImpl implements CategoryService {
         return categoryResponse;
     }
 
+    @Transactional
     @Override
     public CategoryDTO createCategory(CategoryDTO categoryDTO) {
-        Category category = modelMapper.map(categoryDTO, Category.class);
-        Category categoryFromDb = categoryRepository.findByCategoryName(category.getCategoryName());
 
-        if (categoryFromDb !=null)
-            throw new APIException("Category with the name" + category.getCategoryName() + "already exists!!");
-        Category savedCategory = categoryRepository.save(category);
-        return modelMapper.map(savedCategory, CategoryDTO.class);
-
-    }
+            Category category = modelMapper.map(categoryDTO, Category.class);
+            Category categoryFromDb = categoryRepository.findByCategoryName(category.getCategoryName());
+            if (categoryFromDb != null)
+                throw new APIException("Category with the name " + category.getCategoryName() + " already exists!!");
+            Category savedCategory = categoryRepository.save(category);
+            return modelMapper.map(savedCategory, CategoryDTO.class);
+        }
 
 
     @Override
@@ -70,6 +80,7 @@ public class CategoryServiceImpl implements CategoryService {
         categoryRepository.delete(category);
         return modelMapper.map(category, CategoryDTO.class);
     }
+
 
     @Override
     public CategoryDTO updateCategory(CategoryDTO categoryDTO, Long categoryId) {

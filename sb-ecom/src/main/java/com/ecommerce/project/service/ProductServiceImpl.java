@@ -88,12 +88,11 @@ public  class ProductServiceImpl implements ProductService {
         Page<Product> pageProducts = productRepository.findAll(pageDetails);
 
 
-        List<Product> products = productRepository.findAll();
+        List<Product> products = pageProducts.getContent();
 
         List<ProductDTO> productDTOS = products.stream()
                 .map(product -> modelMapper.map(product, ProductDTO.class))
                 .toList();
-
 
 
         ProductResponse productResponse = new ProductResponse();
@@ -146,8 +145,7 @@ public  class ProductServiceImpl implements ProductService {
                 : Sort.by(sortBy).descending();
 
         Pageable pageDetails = PageRequest.of(pageNumber,pageSize, sortByAndOrder);
-        Page<Product> pageProducts = (Page<Product>) productRepository.findByProductNameLikeIgnoreCase('%'+ keyword + '%',pageDetails);
-
+        Page<Product> pageProducts = productRepository.findByProductNameLikeIgnoreCase('%' + keyword + '%', pageDetails);
 
 
 
