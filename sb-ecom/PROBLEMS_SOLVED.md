@@ -280,6 +280,17 @@ this 是真正的物件，不是外殼，所以外殼不知道這次呼叫，交
 - **學到什麼**：查詢成功應該回 200，302 代表資源搬到別的網址
 
 
+## 2026-12-07 HH:MM　.idea 資料夾被上傳到 GitHub
+
+- **問題**：push 之後，發現 IntelliJ 的設定資料夾 `.idea/` 也被上傳到 GitHub。
+- **原因**：`.idea/` 沒有寫進 `.gitignore`，而且已經被 Git 追蹤了。已經被追蹤的檔案，之後才寫進 `.gitignore` 也不會被忽略。
+- **解決**：
+  1. 在 `.gitignore` 加一行 `.idea/`
+  2. `git rm -r --cached .idea`（只從 Git 移除，電腦裡的檔案還在）
+  3. commit → push
+- **學到**：`.gitignore` 只對「還沒被追蹤」的檔案有效；已經被追蹤的，要先用 `git rm --cached` 移除。
+
+
 
 
 

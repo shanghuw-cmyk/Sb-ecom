@@ -21,9 +21,11 @@ import java.io.IOException;
 @RequestMapping("/api")
 public class ProductController {
 
+    private final ProductService productService;
 
-    @Autowired
-    private ProductService productService;
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
 
 
     @PostMapping("/admin/categories/{categoryId}/product")
